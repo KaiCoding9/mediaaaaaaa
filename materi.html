@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+
+  <!-- RESPONSIVE -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Materi PKN Fase F</title>
+
+  <!-- GOOGLE FONT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body{
+      background:
+      linear-gradient(rgba(0,0,0,0.78), rgba(0,0,0,0.78)),
+      url('https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?q=80&w=1400&auto=format&fit=crop');
+
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+
+      color: white;
+
+      padding: 20px;
+    }
+
+    .container{
+      width: 100%;
+      max-width: 1200px;
+
+      margin: auto;
+
+      background: rgba(255,255,255,0.10);
+
+      border: 1px solid rgba(255,255,255,0.18);
+
+      backdrop-filter: blur(12px);
+
+      border-radius: 28px;
+
+      padding: clamp(20px, 4vw, 50px);
+
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+
+      animation: fadeIn 1s ease;
+    }
+
+    /* HEADER */
+    .header{
+      text-align: center;
+
+      margin-bottom: 45px;
+    }
+
+    .icon{
+      width: 110px;
+      height: 110px;
+
+      margin: auto;
+      margin-bottom: 20px;
+
+      border-radius: 50%;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      font-size: 50px;
+
+      background: linear-gradient(45deg, #6a11cb, #2575fc);
+
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    .header h1{
+      font-size: clamp(30px, 5vw, 52px);
+
+      margin-bottom: 15px;
+
+      background: linear-gradient(to right, #ffffff, #ffd6d6);
+
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header p{
+      font-size: 17px;
+
+      color: #f1f1f1;
+
+      line-height: 1.8;
+    }
+
+    /* MATERI */
+    .materi{
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    /* CARD */
+    .card{
+      background: rgba(255,255,255,0.10);
+
+      border: 1px solid rgba(255,255,255,0.15);
+
+      border-radius: 22px;
+
+      padding: 35px;
+
+      transition: 0.4s;
+    }
+
+    .card:hover{
+      transform: translateY(-5px);
+
+      background: rgba(255,255,255,0.15);
+    }
+
+    .card h2{
+      font-size: 28px;
+
+      margin-bottom: 18px;
+
+      color: #ffffff;
+    }
+
+    .card p{
+      font-size: 16px;
+
+      line-height: 2;
+
+      color: #f1f1f1;
+
+      text-align: justify;
+    }
+
+    /* BUTTON */
+    .button-box{
+      text-align: center;
+
+      margin-top: 40px;
+    }
+
+    .btn{
+      display: inline-block;
+
+      padding: 15px 35px;
+
+      border-radius: 50px;
+
+      text-decoration: none;
+
+      color: white;
+
+      font-weight: 600;
+
+      font-size: 16px;
+
+      background: linear-gradient(45deg, #6a11cb, #2575fc);
+
+      transition: 0.4s;
+
+      box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+    }
+
+    .btn:hover{
+      transform: translateY(-5px);
+
+      background: linear-gradient(45deg, #7b2ff7, #4481eb);
+    }
+
+    /* ANIMASI */
+    @keyframes fadeIn{
+      from{
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to{
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* RESPONSIVE */
+    @media(max-width: 768px){
+
+      body{
+        padding: 15px;
+      }
+
+      .container{
+        padding: 25px;
+      }
+
+      .card{
+        padding: 25px;
+      }
+
+      .card h2{
+        font-size: 24px;
+      }
+
+      .card p{
+        font-size: 15px;
+
+        text-align: left;
+      }
+
+      .btn{
+        width: 100%;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+
+      <div class="icon">
+        📚
+      </div>
+
+      <h1>Materi Pembelajaran</h1>
+
+      <p>
+        Materi Pendidikan Kewarganegaraan untuk memahami kehidupan
+        berbangsa, bernegara, demokrasi, hak dan kewajiban warga negara Indonesia.
+      </p>
+
+    </div>
+
+    <!-- MATERI -->
+    <div class="materi">
+
+      <!-- PANCASILA -->
+      <div class="card">
+
+        <h2>1. Pancasila Sebagai Dasar Negara</h2>
+
+        <p>
+          Pancasila merupakan dasar negara Republik Indonesia yang dijadikan
+          pedoman dalam kehidupan berbangsa dan bernegara. Pancasila berasal
+          dari bahasa Sanskerta, yaitu “Panca” yang berarti lima dan “Sila”
+          yang berarti dasar atau prinsip. Oleh karena itu, Pancasila memiliki
+          arti lima dasar yang menjadi pedoman hidup bangsa Indonesia.
+
+          <br><br>
+
+          Pancasila memiliki kedudukan yang sangat penting karena menjadi
+          sumber dari segala sumber hukum di Indonesia. Semua aturan dan
+          kebijakan negara harus sesuai dengan nilai-nilai Pancasila.
+          Nilai-nilai yang terkandung dalam Pancasila meliputi nilai ketuhanan,
+          kemanusiaan, persatuan, demokrasi, dan keadilan sosial.
+
+          <br><br>
+
+          Sila pertama mengajarkan bahwa bangsa Indonesia percaya kepada Tuhan
+          Yang Maha Esa. Oleh karena itu, masyarakat harus menghormati kebebasan
+          beragama dan menjaga toleransi antarumat beragama. Sila kedua mengajarkan
+          pentingnya menghormati hak asasi manusia dan memperlakukan orang lain
+          secara adil dan beradab.
+
+          <br><br>
+
+          Sila ketiga mengajarkan pentingnya menjaga persatuan bangsa Indonesia.
+          Walaupun masyarakat Indonesia memiliki banyak perbedaan suku, agama,
+          budaya, dan bahasa, seluruh rakyat harus tetap bersatu sebagai bangsa Indonesia.
+          Sila keempat mengajarkan pentingnya musyawarah dalam mengambil keputusan,
+          sedangkan sila kelima mengajarkan pentingnya keadilan sosial bagi seluruh rakyat Indonesia.
+
+          <br><br>
+
+          Dalam kehidupan sehari-hari, penerapan nilai Pancasila dapat dilakukan
+          dengan membantu sesama teman, menghormati guru, menjaga kebersihan lingkungan,
+          menghargai pendapat orang lain, dan bersikap adil kepada siapa pun.
+          Dengan menerapkan nilai-nilai Pancasila, kehidupan masyarakat akan menjadi
+          lebih damai, harmonis, dan penuh rasa persatuan.
+        </p>
+
+      </div>
+
+      <!-- UUD -->
+      <div class="card">
+
+        <h2>2. UUD Negara Republik Indonesia Tahun 1945</h2>
+
+        <p>
+          Undang-Undang Dasar Negara Republik Indonesia Tahun 1945 atau UUD 1945
+          merupakan hukum dasar tertulis yang menjadi landasan utama dalam
+          penyelenggaraan negara Indonesia. UUD 1945 disahkan pada tanggal
+          18 Agustus 1945 oleh Panitia Persiapan Kemerdekaan Indonesia (PPKI).
+
+          <br><br>
+
+          UUD 1945 memiliki fungsi penting dalam mengatur sistem pemerintahan,
+          pembagian kekuasaan negara, hak dan kewajiban warga negara,
+          serta hubungan antara pemerintah dan rakyat. Semua peraturan yang ada
+          di Indonesia harus sesuai dengan isi UUD 1945.
+
+          <br><br>
+
+          Dalam UUD 1945 dijelaskan bahwa setiap warga negara memiliki hak
+          untuk mendapatkan pendidikan, pekerjaan, perlindungan hukum,
+          dan kebebasan beragama. Selain memiliki hak, warga negara juga memiliki
+          kewajiban seperti menaati hukum, menjaga persatuan bangsa,
+          dan ikut serta dalam membela negara.
+
+          <br><br>
+
+          UUD 1945 juga mengatur bentuk negara Indonesia sebagai negara kesatuan
+          yang berbentuk republik. Pemerintahan Indonesia dijalankan berdasarkan
+          prinsip demokrasi sehingga rakyat memiliki hak untuk memilih pemimpin
+          melalui pemilihan umum.
+
+          <br><br>
+
+          Sebagai warga negara yang baik, kita harus memahami isi UUD 1945
+          dan menerapkannya dalam kehidupan sehari-hari. Dengan mematuhi aturan
+          yang berlaku, kehidupan masyarakat akan menjadi lebih tertib,
+          aman, dan sejahtera.
+        </p>
+
+      </div>
+
+      <!-- HAK -->
+      <div class="card">
+
+        <h2>3. Hak dan Kewajiban Warga Negara</h2>
+
+        <p>
+          Hak merupakan sesuatu yang dimiliki atau diperoleh oleh setiap warga negara,
+          sedangkan kewajiban adalah sesuatu yang harus dilaksanakan dengan penuh tanggung jawab.
+          Hak dan kewajiban harus berjalan secara seimbang agar tercipta kehidupan
+          yang harmonis dan tertib dalam masyarakat.
+
+          <br><br>
+
+          Contoh hak warga negara antara lain hak mendapatkan pendidikan,
+          hak memperoleh perlindungan hukum, hak menyampaikan pendapat,
+          hak mendapatkan pelayanan kesehatan, dan hak memperoleh pekerjaan yang layak.
+          Semua warga negara memiliki hak yang sama tanpa membedakan suku, agama,
+          budaya, maupun status sosial.
+
+          <br><br>
+
+          Selain memiliki hak, setiap warga negara juga memiliki kewajiban.
+          Contoh kewajiban warga negara adalah menaati peraturan yang berlaku,
+          membayar pajak, menjaga kebersihan lingkungan, menghormati hak orang lain,
+          serta ikut menjaga keamanan dan persatuan bangsa.
+
+          <br><br>
+
+          Dalam kehidupan sehari-hari, hak dan kewajiban harus dilakukan secara seimbang.
+          Misalnya, siswa memiliki hak mendapatkan pendidikan di sekolah,
+          tetapi siswa juga memiliki kewajiban untuk belajar dengan sungguh-sungguh,
+          menghormati guru, dan menaati tata tertib sekolah.
+
+          <br><br>
+
+          Jika setiap warga negara melaksanakan kewajibannya dengan baik,
+          maka hak-hak yang dimiliki juga akan terpenuhi dengan baik.
+          Oleh karena itu, penting bagi setiap masyarakat untuk memahami
+          dan melaksanakan hak serta kewajibannya secara bertanggung jawab.
+        </p>
+
+      </div>
+
+      <!-- DEMOKRASI -->
+      <div class="card">
+
+        <h2>4. Demokrasi di Indonesia</h2>
+
+        <p>
+          Demokrasi merupakan sistem pemerintahan yang memberikan kesempatan
+          kepada rakyat untuk ikut serta dalam menentukan keputusan negara.
+          Dalam sistem demokrasi, rakyat memiliki hak untuk memilih pemimpin,
+          menyampaikan pendapat, dan ikut berpartisipasi dalam kehidupan politik.
+
+          <br><br>
+
+          Demokrasi di Indonesia dilaksanakan berdasarkan nilai-nilai Pancasila
+          yang mengutamakan musyawarah dan mufakat. Oleh karena itu,
+          dalam menyelesaikan masalah, masyarakat dianjurkan untuk berdiskusi
+          bersama agar memperoleh keputusan yang adil dan dapat diterima oleh semua pihak.
+
+          <br><br>
+
+          Salah satu contoh pelaksanaan demokrasi di Indonesia adalah pemilihan umum.
+          Melalui pemilu, rakyat dapat memilih presiden, gubernur, bupati,
+          dan wakil rakyat secara langsung. Pemilu harus dilaksanakan secara jujur,
+          adil, bebas, dan rahasia agar menghasilkan pemimpin yang amanah.
+
+          <br><br>
+
+          Sikap yang harus diterapkan dalam demokrasi antara lain menghargai
+          pendapat orang lain, tidak memaksakan kehendak, bersikap terbuka,
+          dan mengutamakan kepentingan bersama dibandingkan kepentingan pribadi.
+
+          <br><br>
+
+          Dengan menerapkan nilai demokrasi yang baik, kehidupan masyarakat
+          akan menjadi lebih damai, adil, dan saling menghargai satu sama lain.
+        </p>
+
+      </div>
+
+      <!-- PERSATUAN -->
+      <div class="card">
+
+        <h2>5. Persatuan dan Kesatuan NKRI</h2>
+
+        <p>
+          Negara Indonesia memiliki keberagaman suku, budaya, bahasa,
+          adat istiadat, dan agama. Keberagaman tersebut menjadi kekayaan bangsa
+          yang harus dijaga dan dilestarikan bersama.
+
+          <br><br>
+
+          Persatuan dan kesatuan merupakan sikap menjaga keutuhan bangsa
+          agar tidak mudah terpecah belah. Walaupun masyarakat Indonesia berbeda-beda,
+          seluruh rakyat tetap bersatu dalam bingkai Negara Kesatuan Republik Indonesia (NKRI).
+
+          <br><br>
+
+          Sikap persatuan dan kesatuan dapat diterapkan dalam kehidupan sehari-hari,
+          misalnya dengan menghormati perbedaan pendapat, menjaga toleransi,
+          bekerja sama dalam kegiatan masyarakat, dan tidak membeda-bedakan teman.
+
+          <br><br>
+
+          Semboyan bangsa Indonesia adalah “Bhinneka Tunggal Ika”
+          yang memiliki arti berbeda-beda tetapi tetap satu.
+          Semboyan tersebut mengajarkan bahwa keberagaman bukanlah penghalang
+          untuk hidup rukun dan bersatu.
+
+          <br><br>
+
+          Jika persatuan dan kesatuan terus dijaga,
+          maka bangsa Indonesia akan menjadi bangsa yang kuat,
+          damai, dan mampu menghadapi berbagai tantangan di masa depan.
+        </p>
+
+      </div>
+
+      <!-- NASIONALISME -->
+      <div class="card">
+
+        <h2>6. Sikap Nasionalisme</h2>
+
+        <p>
+          Nasionalisme adalah rasa cinta, bangga, dan setia terhadap tanah air.
+          Sikap nasionalisme sangat penting dimiliki oleh setiap warga negara
+          agar dapat menjaga persatuan dan keutuhan bangsa Indonesia.
+
+          <br><br>
+
+          Sikap nasionalisme dapat diwujudkan dalam berbagai bentuk kegiatan,
+          seperti mengikuti upacara bendera dengan khidmat,
+          menghormati jasa para pahlawan, menggunakan produk dalam negeri,
+          melestarikan budaya Indonesia, dan menjaga nama baik bangsa.
+
+          <br><br>
+
+          Selain itu, sikap nasionalisme juga dapat ditunjukkan dengan belajar
+          sungguh-sungguh agar dapat menjadi generasi penerus bangsa yang cerdas
+          dan bertanggung jawab. Generasi muda memiliki peran penting
+          dalam memajukan bangsa Indonesia di masa depan.
+
+          <br><br>
+
+          Di era globalisasi, masyarakat harus tetap mencintai budaya Indonesia
+          dan tidak mudah terpengaruh oleh budaya asing yang tidak sesuai
+          dengan nilai-nilai Pancasila.
+
+          <br><br>
+
+          Dengan memiliki rasa nasionalisme yang tinggi,
+          masyarakat Indonesia dapat hidup bersatu,
+          saling menghormati, dan bekerja sama untuk membangun bangsa
+          menjadi lebih maju dan sejahtera.
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- BUTTON -->
+    <div class="button-box">
+
+      <a href="halaman1.html" class="btn">
+        Kembali Ke Home
+      </a>
+
+    </div>
+
+  </div>
+
+</body>
+</html>

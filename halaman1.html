@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+
+  <!-- Responsive -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Menu Pembelajaran PKN</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body{
+      min-height: 100vh;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      padding: 20px;
+
+      background:
+      linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+      url('https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?q=80&w=1400&auto=format&fit=crop');
+
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .container{
+      width: 100%;
+      max-width: 1200px;
+
+      background: rgba(255,255,255,0.10);
+
+      border: 1px solid rgba(255,255,255,0.2);
+
+      backdrop-filter: blur(12px);
+
+      border-radius: 30px;
+
+      padding: 45px;
+
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    }
+
+    /* HEADER */
+    .header{
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .header h1{
+      font-size: clamp(32px, 5vw, 52px);
+
+      background: linear-gradient(to right, #ffffff, #ffd6d6);
+
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+
+      margin-bottom: 12px;
+    }
+
+    .header p{
+      color: #f1f1f1;
+
+      font-size: clamp(14px, 2vw, 18px);
+    }
+
+    /* MENU GRID */
+    .menu-grid{
+      display: grid;
+
+      grid-template-columns: repeat(3, 1fr);
+
+      gap: 25px;
+    }
+
+    /* CARD MENU */
+    .card{
+      background: rgba(255,255,255,0.12);
+
+      border: 1px solid rgba(255,255,255,0.15);
+
+      border-radius: 24px;
+
+      padding: 35px 25px;
+
+      text-decoration: none;
+
+      color: white;
+
+      text-align: center;
+
+      transition: 0.35s ease;
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+
+      min-height: 240px;
+    }
+
+    .card:hover{
+      transform: translateY(-8px);
+
+      background: rgba(255,255,255,0.18);
+
+      box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+    }
+
+    /* ICON */
+    .icon{
+      width: 85px;
+      height: 85px;
+
+      border-radius: 50%;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      margin-bottom: 18px;
+
+      font-size: 36px;
+
+      background: linear-gradient(45deg, #6a11cb, #2575fc);
+
+      box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+    }
+
+    /* TITLE */
+    .card h2{
+      font-size: 22px;
+
+      margin-bottom: 12px;
+    }
+
+    /* DESCRIPTION */
+    .card p{
+      font-size: 14px;
+
+      line-height: 1.7;
+
+      color: #f1f1f1;
+    }
+
+    /* TABLET */
+    @media(max-width: 992px){
+
+      .menu-grid{
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* MOBILE */
+    @media(max-width: 600px){
+
+      body{
+        padding: 15px;
+      }
+
+      .container{
+        padding: 30px 20px;
+      }
+
+      .menu-grid{
+        grid-template-columns: 1fr;
+      }
+
+      .card{
+        min-height: auto;
+        padding: 30px 20px;
+      }
+
+      .icon{
+        width: 75px;
+        height: 75px;
+
+        font-size: 32px;
+      }
+
+      .card h2{
+        font-size: 20px;
+      }
+
+      .card p{
+        font-size: 14px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+
+      <h1>Menu Pembelajaran PKN</h1>
+
+      <p>
+        Pilih menu pembelajaran yang ingin dipelajari
+      </p>
+
+    </div>
+
+    <!-- MENU -->
+    <div class="menu-grid">
+
+      <!-- Pendahuluan -->
+      <a href="pendahuluan.html" class="card">
+
+        <div class="icon">📖</div>
+
+        <h2>Pendahuluan</h2>
+
+        <p>
+          Pelajari pengantar dan tujuan pembelajaran PKN.
+        </p>
+
+      </a>
+
+      <!-- Materi -->
+      <a href="materi.html" class="card">
+
+        <div class="icon">📚</div>
+
+        <h2>Materi</h2>
+
+        <p>
+          Baca materi pembelajaran lengkap dan interaktif.
+        </p>
+
+      </a>
+
+      <!-- Kuis -->
+      <a href="kuis.html" class="card">
+
+        <div class="icon">📝</div>
+
+        <h2>Kuis</h2>
+
+        <p>
+          Kerjakan latihan soal untuk menguji pemahaman.
+        </p>
+
+      </a>
+
+      <!-- Forum -->
+      <a href="forum.html" class="card">
+
+        <div class="icon">💬</div>
+
+        <h2>Forum Diskusi</h2>
+
+        <p>
+          Diskusikan materi bersama guru dan teman.
+        </p>
+
+      </a>
+
+      <!-- Tugas -->
+      <a href="tugas.html" class="card">
+
+        <div class="icon">📂</div>
+
+        <h2>Tugas Utama</h2>
+
+        <p>
+          Kerjakan tugas utama sesuai instruksi pembelajaran.
+        </p>
+
+      </a>
+
+      <!-- Deskripsi -->
+      <a href="deskripsi.html" class="card">
+
+        <div class="icon">ℹ️</div>
+
+        <h2>Deskripsi</h2>
+
+        <p>
+          Lihat informasi dan penjelasan pembelajaran.
+        </p>
+
+      </a>
+
+    </div>
+
+  </div>
+
+</body>
+</html>

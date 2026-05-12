@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+
+  <!-- RESPONSIVE -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Kuis PKN Fase F</title>
+
+  <!-- GOOGLE FONT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body{
+      background:
+      linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)),
+      url('https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?q=80&w=1400&auto=format&fit=crop');
+
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+
+      padding: 20px;
+
+      color: white;
+    }
+
+    .container{
+      width: 100%;
+      max-width: 1000px;
+
+      margin: auto;
+
+      background: rgba(255,255,255,0.10);
+
+      border: 1px solid rgba(255,255,255,0.18);
+
+      backdrop-filter: blur(12px);
+
+      border-radius: 28px;
+
+      padding: clamp(20px, 4vw, 45px);
+
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+
+      animation: fadeIn 1s ease;
+    }
+
+    /* HEADER */
+    .header{
+      text-align: center;
+
+      margin-bottom: 40px;
+    }
+
+    .header h1{
+      font-size: clamp(30px, 5vw, 50px);
+
+      margin-bottom: 10px;
+
+      background: linear-gradient(to right, #ffffff, #ffd6d6);
+
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header p{
+      color: #f1f1f1;
+
+      font-size: 16px;
+    }
+
+    /* SOAL */
+    .question-box{
+      background: rgba(255,255,255,0.10);
+
+      border-radius: 22px;
+
+      padding: 25px;
+
+      margin-bottom: 25px;
+
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .question{
+      font-size: 19px;
+
+      margin-bottom: 20px;
+
+      line-height: 1.8;
+    }
+
+    .options label{
+      display: block;
+
+      background: rgba(255,255,255,0.08);
+
+      padding: 14px 18px;
+
+      border-radius: 14px;
+
+      margin-bottom: 12px;
+
+      cursor: pointer;
+
+      transition: 0.3s;
+    }
+
+    .options label:hover{
+      background: rgba(255,255,255,0.18);
+    }
+
+    input[type="radio"]{
+      margin-right: 10px;
+    }
+
+    /* BUTTON */
+    .btn{
+      width: 100%;
+
+      padding: 16px;
+
+      border: none;
+
+      border-radius: 50px;
+
+      background: linear-gradient(45deg, #6a11cb, #2575fc);
+
+      color: white;
+
+      font-size: 18px;
+
+      font-weight: 600;
+
+      cursor: pointer;
+
+      transition: 0.4s;
+
+      text-decoration: none;
+
+      display: inline-block;
+
+      text-align: center;
+    }
+
+    .btn:hover{
+      transform: translateY(-4px);
+
+      background: linear-gradient(45deg, #7b2ff7, #4481eb);
+    }
+
+    /* HASIL */
+    .result{
+      margin-top: 35px;
+
+      text-align: center;
+
+      font-size: 24px;
+
+      font-weight: bold;
+
+      line-height: 1.8;
+    }
+
+    /* BUTTON HOME */
+    .home-button{
+      margin-top: 25px;
+
+      text-align: center;
+    }
+
+    .home-button .btn{
+      width: auto;
+
+      padding: 15px 35px;
+    }
+
+    /* ANIMASI */
+    @keyframes fadeIn{
+      from{
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to{
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* RESPONSIVE */
+    @media(max-width: 768px){
+
+      body{
+        padding: 15px;
+      }
+
+      .question{
+        font-size: 17px;
+      }
+
+      .options label{
+        font-size: 15px;
+      }
+
+      .btn{
+        font-size: 16px;
+      }
+
+      .home-button .btn{
+        width: 100%;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+
+      <h1>Kuis PKN Fase F</h1>
+
+      <p>
+        Jawablah pertanyaan berikut dengan benar.
+      </p>
+
+    </div>
+
+    <form id="quizForm">
+
+      <!-- SOAL 1 -->
+      <div class="question-box">
+        <div class="question">
+          1. Apa dasar negara Indonesia?
+        </div>
+
+        <div class="options">
+          <label><input type="radio" name="q1" value="a"> A. UUD 1945</label>
+          <label><input type="radio" name="q1" value="b"> B. Pancasila</label>
+          <label><input type="radio" name="q1" value="c"> C. Bhineka Tunggal Ika</label>
+          <label><input type="radio" name="q1" value="d"> D. NKRI</label>
+        </div>
+      </div>
+
+      <!-- SOAL 2 -->
+      <div class="question-box">
+        <div class="question">
+          2. UUD 1945 disahkan pada tanggal?
+        </div>
+
+        <div class="options">
+          <label><input type="radio" name="q2" value="a"> A. 17 Agustus 1945</label>
+          <label><input type="radio" name="q2" value="b"> B. 18 Agustus 1945</label>
+          <label><input type="radio" name="q2" value="c"> C. 1 Juni 1945</label>
+          <label><input type="radio" name="q2" value="d"> D. 28 Oktober 1928</label>
+        </div>
+      </div>
+
+      <!-- SOAL 3 -->
+      <div class="question-box">
+        <div class="question">
+          3. Sikap menghargai perbedaan termasuk nilai?
+        </div>
+
+        <div class="options">
+          <label><input type="radio" name="q3" value="a"> A. Persatuan</label>
+          <label><input type="radio" name="q3" value="b"> B. Individualisme</label>
+          <label><input type="radio" name="q3" value="c"> C. Egoisme</label>
+          <label><input type="radio" name="q3" value="d"> D. Perselisihan</label>
+        </div>
+      </div>
+
+      <!-- SOAL 4 -->
+      <div class="question-box">
+        <div class="question">
+          4. Hak warga negara adalah?
+        </div>
+
+        <div class="options">
+          <label><input type="radio" name="q4" value="a"> A. Membayar pajak</label>
+          <label><input type="radio" name="q4" value="b"> B. Menjaga kebersihan</label>
+          <label><input type="radio" name="q4" value="c"> C. Mendapat pendidikan</label>
+          <label><input type="radio" name="q4" value="d"> D. Menaati hukum</label>
+        </div>
+      </div>
+
+      <!-- SOAL 5 -->
+      <div class="question-box">
+        <div class="question">
+          5. Semboyan bangsa Indonesia adalah?
+        </div>
+
+        <div class="options">
+          <label><input type="radio" name="q5" value="a"> A. Tut Wuri Handayani</label>
+          <label><input type="radio" name="q5" value="b"> B. Merdeka atau Mati</label>
+          <label><input type="radio" name="q5" value="c"> C. Bhineka Tunggal Ika</label>
+          <label><input type="radio" name="q5" value="d"> D. Indonesia Raya</label>
+        </div>
+      </div>
+
+      <!-- SOAL 6 -->
+      <div class="question-box">
+        <div class="question">
+          6. Demokrasi mengutamakan?
+        </div>
+
+        <div class="options">
+          <label><input type="radio" name="q6" value="a"> A. Kekerasan</label>
+          <label><input type="radio" name="q6" value="b"> B. Musyawarah</label>
+          <label><input type="radio" name="q6" value="c"> C. Paksaan</label>
+          <label><input type="radio" name="q6" value="d"> D. Perpecahan</label>
+        </div>
+      </div>
+
+      <!-- SOAL 7 -->
+      <div class="question-box">
+        <div class="question">
+          7. Contoh sikap nasionalisme adalah?
+        </div>
+
+        <div class="options">
+          <label><input type="radio" name="q7" value="a"> A. Melanggar aturan</label>
+          <label><input type="radio" name="q7" value="b"> B. Menghina budaya lain</label>
+          <label><input type="radio" name="q7" value="c"> C. Mengikuti upacara bendera</label>
+          <label><input type="radio" name="q7" value="d"> D. Tidak peduli lingkungan</label>
+        </div>
+      </div>
+
+      <!-- SOAL 8 -->
+      <div class="question-box">
+        <div class="question">
+          8. NKRI adalah singkatan dari?
+        </div>
+
+        <div class="options">
+          <label><input type="radio" name="q8" value="a"> A. Negara Kesatuan Republik Indonesia</label>
+          <label><input type="radio" name="q8" value="b"> B. Negara Kedaulatan Rakyat Indonesia</label>
+          <label><input type="radio" name="q8" value="c"> C. Negara Kesatuan Rakyat Indonesia</label>
+          <label><input type="radio" name="q8" value="d"> D. Negara Kemerdekaan Republik Indonesia</label>
+        </div>
+      </div>
+
+      <!-- SOAL 9 -->
+      <div class="question-box">
+        <div class="question">
+          9. Contoh kewajiban siswa di sekolah adalah?
+        </div>
+
+        <div class="options">
+          <label><input type="radio" name="q9" value="a"> A. Mendapat nilai</label>
+          <label><input type="radio" name="q9" value="b"> B. Belajar dengan rajin</label>
+          <label><input type="radio" name="q9" value="c"> C. Mendapat buku</label>
+          <label><input type="radio" name="q9" value="d"> D. Bermain di kelas</label>
+        </div>
+      </div>
+
+      <!-- SOAL 10 -->
+      <div class="question-box">
+        <div class="question">
+          10. Tujuan menjaga persatuan bangsa adalah?
+        </div>
+
+        <div class="options">
+          <label><input type="radio" name="q10" value="a"> A. Agar mudah terpecah</label>
+          <label><input type="radio" name="q10" value="b"> B. Agar bangsa menjadi lemah</label>
+          <label><input type="radio" name="q10" value="c"> C. Agar tercipta kerukunan</label>
+          <label><input type="radio" name="q10" value="d"> D. Agar terjadi konflik</label>
+        </div>
+      </div>
+
+      <!-- BUTTON -->
+      <button type="button" class="btn" onclick="checkScore()">
+        Selesai & Lihat Nilai
+      </button>
+
+    </form>
+
+    <!-- HASIL -->
+    <div class="result" id="result"></div>
+
+    <!-- BUTTON HOME -->
+    <div class="home-button" id="homeButton" style="display:none;">
+
+      <a href="halaman1.html" class="btn">
+        Kembali Ke Menu
+      </a>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    function checkScore(){
+
+      let answers = {
+        q1: "b",
+        q2: "b",
+        q3: "a",
+        q4: "c",
+        q5: "c",
+        q6: "b",
+        q7: "c",
+        q8: "a",
+        q9: "b",
+        q10: "c"
+      };
+
+      let score = 0;
+
+      for(let key in answers){
+
+        let selected = document.querySelector(`input[name="${key}"]:checked`);
+
+        if(selected && selected.value === answers[key]){
+          score += 10;
+        }
+      }
+
+      let message = "";
+
+      if(score >= 90){
+        message = "Sangat Baik 🎉";
+      }else if(score >= 70){
+        message = "Baik 👍";
+      }else if(score >= 50){
+        message = "Cukup 🙂";
+      }else{
+        message = "Perlu Belajar Lagi 📚";
+      }
+
+      document.getElementById("result").innerHTML =
+      `
+        Nilai Anda: ${score}/100 <br>
+        ${message}
+      `;
+
+      /* TAMPILKAN BUTTON HOME */
+      document.getElementById("homeButton").style.display = "block";
+
+    }
+
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+
+  <!-- RESPONSIVE -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Deskripsi Pembelajaran PKN</title>
+
+  <!-- GOOGLE FONT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins', sans-serif;
+    }
+
+    body{
+      min-height:100vh;
+
+      background:
+      linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)),
+      url('https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?q=80&w=1400&auto=format&fit=crop');
+
+      background-size:cover;
+      background-position:center;
+      background-attachment:fixed;
+
+      padding:20px;
+
+      color:white;
+    }
+
+    .container{
+      width:100%;
+      max-width:1000px;
+
+      margin:auto;
+
+      background:rgba(255,255,255,0.10);
+
+      border:1px solid rgba(255,255,255,0.18);
+
+      backdrop-filter:blur(12px);
+
+      border-radius:28px;
+
+      padding:clamp(25px,4vw,45px);
+
+      box-shadow:0 10px 30px rgba(0,0,0,0.35);
+
+      animation:fadeIn 1s ease;
+    }
+
+    /* HEADER */
+    .header{
+      text-align:center;
+
+      margin-bottom:40px;
+    }
+
+    .header h1{
+      font-size:clamp(30px,5vw,50px);
+
+      margin-bottom:15px;
+
+      background:linear-gradient(to right,#ffffff,#ffd6d6);
+
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .header p{
+      line-height:1.8;
+
+      color:#f1f1f1;
+
+      font-size:16px;
+    }
+
+    /* CARD */
+    .card{
+      background:rgba(255,255,255,0.08);
+
+      border:1px solid rgba(255,255,255,0.12);
+
+      border-radius:22px;
+
+      padding:28px;
+
+      margin-bottom:25px;
+
+      transition:0.4s;
+    }
+
+    .card:hover{
+      transform:translateY(-5px);
+
+      background:rgba(255,255,255,0.12);
+    }
+
+    .card h2{
+      margin-bottom:18px;
+
+      font-size:28px;
+
+      color:white;
+    }
+
+    .card p{
+      line-height:2;
+
+      color:#f1f1f1;
+
+      text-align:justify;
+
+      margin-bottom:15px;
+    }
+
+    .card ul{
+      padding-left:20px;
+    }
+
+    .card ul li{
+      margin-bottom:14px;
+
+      line-height:1.9;
+
+      color:#f5f5f5;
+    }
+
+    /* BUTTON */
+    .button-box{
+      text-align:center;
+
+      margin-top:35px;
+    }
+
+    .btn{
+      display:inline-block;
+
+      padding:15px 35px;
+
+      border-radius:50px;
+
+      text-decoration:none;
+
+      background:linear-gradient(45deg,#6a11cb,#2575fc);
+
+      color:white;
+
+      font-weight:600;
+
+      transition:0.4s;
+
+      box-shadow:0 5px 15px rgba(0,0,0,0.25);
+    }
+
+    .btn:hover{
+      transform:translateY(-4px);
+
+      background:linear-gradient(45deg,#7b2ff7,#4481eb);
+    }
+
+    /* ANIMASI */
+    @keyframes fadeIn{
+
+      from{
+        opacity:0;
+        transform:translateY(20px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:768px){
+
+      body{
+        padding:15px;
+      }
+
+      .container{
+        padding:25px;
+      }
+
+      .card{
+        padding:22px;
+      }
+
+      .card p{
+        text-align:left;
+      }
+
+      .btn{
+        width:100%;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+
+      <h1>Deskripsi</h1>
+
+      <p>
+        Halaman ini berisi tujuan pembelajaran dan petunjuk penggunaan
+        Buku Digital Pendidikan Kewarganegaraan (PKN).
+      </p>
+
+    </div>
+
+    <!-- TUJUAN -->
+    <div class="card">
+
+      <h2>🎯 Tujuan Pembelajaran</h2>
+
+      <p>
+        Buku Digital Pendidikan Kewarganegaraan (PKN) ini dibuat untuk membantu
+        peserta didik memahami materi tentang Pancasila, UUD 1945, hak dan kewajiban
+        warga negara, demokrasi, serta pentingnya menjaga persatuan dan kesatuan bangsa.
+      </p>
+
+      <p>
+        Melalui pembelajaran ini, siswa diharapkan mampu menumbuhkan sikap cinta tanah air,
+        memiliki rasa tanggung jawab sebagai warga negara Indonesia, serta menerapkan nilai-nilai
+        Pancasila dalam kehidupan sehari-hari baik di lingkungan sekolah, keluarga, maupun masyarakat.
+      </p>
+
+      <ul>
+        <li>Memahami makna dan nilai-nilai Pancasila.</li>
+
+        <li>Menjelaskan hak dan kewajiban warga negara.</li>
+
+        <li>Memahami isi dan fungsi UUD 1945.</li>
+
+        <li>Meningkatkan sikap toleransi dan nasionalisme.</li>
+
+        <li>Menerapkan perilaku demokratis dalam kehidupan sehari-hari.</li>
+
+        <li>Menumbuhkan semangat persatuan dan kesatuan bangsa Indonesia.</li>
+      </ul>
+
+    </div>
+
+    <!-- PETUNJUK -->
+    <div class="card">
+
+      <h2>📘 Petunjuk Penggunaan</h2>
+
+      <p>
+        Agar penggunaan buku digital ini lebih mudah dan maksimal,
+        perhatikan petunjuk berikut:
+      </p>
+
+      <ul>
+
+        <li>
+          Bacalah materi secara berurutan mulai dari pendahuluan hingga tugas akhir.
+        </li>
+
+        <li>
+          Gunakan menu navigasi untuk berpindah halaman dengan mudah.
+        </li>
+
+        <li>
+          Pahami setiap materi sebelum mengerjakan kuis dan tugas.
+        </li>
+
+        <li>
+          Kerjakan kuis secara mandiri untuk mengetahui tingkat pemahaman materi.
+        </li>
+
+        <li>
+          Gunakan forum diskusi untuk bertanya dan berbagi pendapat dengan pengguna lain.
+        </li>
+
+        <li>
+          Pastikan perangkat terhubung dengan internet agar seluruh fitur berjalan dengan baik.
+        </li>
+
+        <li>
+          Buku digital ini dapat dibuka melalui laptop, komputer, maupun handphone secara responsive.
+        </li>
+
+      </ul>
+
+    </div>
+
+    <!-- BUTTON -->
+    <div class="button-box">
+
+      <a href="index.html" class="btn">
+        ⬅ Kembali ke Home
+      </a>
+
+    </div>
+
+  </div>
+
+</body>
+</html>

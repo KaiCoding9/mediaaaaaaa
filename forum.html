@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Forum Diskusi Supabase</title>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial;
+}
+
+body{
+  background:#0f172a;
+  color:white;
+  padding:20px;
+}
+
+.container{
+  max-width:800px;
+  margin:auto;
+}
+
+h1{
+  text-align:center;
+  margin-bottom:20px;
+}
+
+.form-box,
+.post{
+  background:#1e293b;
+  padding:20px;
+  border-radius:15px;
+  margin-bottom:20px;
+}
+
+input,
+textarea{
+  width:100%;
+  padding:12px;
+  margin-bottom:10px;
+  border:none;
+  border-radius:10px;
+  background:#334155;
+  color:white;
+}
+
+textarea{
+  min-height:100px;
+}
+
+button{
+  padding:10px 15px;
+  border:none;
+  border-radius:10px;
+  background:#2563eb;
+  color:white;
+  cursor:pointer;
+  margin-right:5px;
+  margin-top:5px;
+}
+
+.reply{
+  background:#334155;
+  padding:10px;
+  border-radius:10px;
+  margin-top:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Forum Diskusi Siswa</h1>
+
+<div class="form-box">
+
+<input
+type="text"
+id="name"
+placeholder="Nama">
+
+<textarea
+id="message"
+placeholder="Tulis pesan..."></textarea>
+
+<button id="sendBtn">
+Kirim
+</button>
+
+</div>
+
+<div id="discussionBox"></div>
+
+</div>
+
+<script type="module">
+
+import { createClient }
+
+from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm'
+
+// ======================
+// SUPABASE CONFIG
+// ======================
+
+const supabaseUrl =
+'https://rnbytenariumnxhplwdw.supabase.co'
+
+const supabaseKey =
+'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJuYnl0ZW5hcml1bW54aHBsd2R3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg1NzY0MzQsImV4cCI6MjA5NDE1MjQzNH0.3KGTRrOJI8wfs1ucl4wR_E3mmVew5L8guIy3xv3vb3Y'
+
+// CONNECT
+const supabase = createClient(
+  supabaseUrl,
+  supabaseKey
+)
+
+// USER LOCAL
+let currentUser =
+localStorage.getItem("forumUser")
+
+if(!currentUser){
+
+  currentUser =
+  Date.now().toString()
+
+  localStorage.setItem(
+    "forumUser",
+    currentUser
+  )
+
+}
+
+// ELEMENT
+const discussionBox =
+document.getElementById(
+  "discussionBox"
+)
+
+// ======================
+// LOAD POSTS
+// ======================
+
+async function loadPosts(){
+
+  const { data, error } =
+  await supabase
+
+  .from('diskusi')
+
+  .select('*')
+
+  .order('created_at', {
+    ascending:false
+  })
+
+  if(error){
+
+    console.log(error)
+
+    alert(error.message)
+
+    return
+
+  }
+
+  discussionBox.innerHTML = ""
+
+  data.forEach(post=>{
+
+    let repliesHTML = ""
+
+    if(post.replies){
+
+      post.replies.forEach(r=>{
+
+        repliesHTML += `
+
+        <div class="reply">
+
+          ${r}
+
+        </div>
+
+        `
+
+      })
+
+    }
+
+    discussionBox.innerHTML += `
+
+    <div class="post">
+
+      <h3>
+        ${post.nama}
+      </h3>
+
+      <p style="margin:15px 0">
+
+        ${post.pesan}
+
+      </p>
+
+      <button
+      onclick="likePost(${post.id}, ${post.likes})">
+
+        ❤️ ${post.likes}
+
+      </button>
+
+      <button
+      onclick='replyPost(${post.id}, ${JSON.stringify(post.replies || [])})'>
+
+        💬 Balas
+
+      </button>
+
+      <button
+      onclick="editPost(${post.id}, \`${post.pesan}\`, '${post.userid}')">
+
+        ✏ Edit
+
+      </button>
+
+      <button
+      onclick="deletePost(${post.id}, '${post.userid}')">
+
+        🗑 Hapus
+
+      </button>
+
+      ${repliesHTML}
+
+    </div>
+
+    `
+
+  })
+
+}
+
+// ======================
+// SEND MESSAGE
+// ======================
+
+async function sendMessage(){
+
+  let nama =
+  document.getElementById(
+    "name"
+  ).value
+
+  let pesan =
+  document.getElementById(
+    "message"
+  ).value
+
+  if(!nama || !pesan){
+
+    alert(
+      "Isi nama dan pesan"
+    )
+
+    return
+
+  }
+
+  const { error } =
+  await supabase
+
+  .from('diskusi')
+
+  .insert([{
+
+    nama,
+
+    pesan,
+
+    userid:currentUser
+
+  }])
+
+  if(error){
+
+    console.log(error)
+
+    alert(error.message)
+
+    return
+
+  }
+
+  document.getElementById(
+    "message"
+  ).value = ""
+
+}
+
+// ======================
+// LIKE
+// ======================
+
+window.likePost =
+async function(id, likes){
+
+  await supabase
+
+  .from('diskusi')
+
+  .update({
+    likes: likes + 1
+  })
+
+  .eq('id', id)
+
+}
+
+// ======================
+// DELETE
+// ======================
+
+window.deletePost =
+async function(id, userid){
+
+  if(userid !== currentUser){
+
+    alert(
+      "Tidak bisa menghapus postingan orang lain"
+    )
+
+    return
+
+  }
+
+  let konfirmasi =
+  confirm(
+    "Hapus postingan?"
+  )
+
+  if(!konfirmasi) return
+
+  await supabase
+
+  .from('diskusi')
+
+  .delete()
+
+  .eq('id', id)
+
+}
+
+// ======================
+// EDIT
+// ======================
+
+window.editPost =
+async function(
+  id,
+  oldText,
+  userid
+){
+
+  if(userid !== currentUser){
+
+    alert(
+      "Tidak bisa edit postingan orang lain"
+    )
+
+    return
+
+  }
+
+  let newText = prompt(
+    "Edit postingan:",
+    oldText
+  )
+
+  if(newText){
+
+    await supabase
+
+    .from('diskusi')
+
+    .update({
+      pesan:newText
+    })
+
+    .eq('id', id)
+
+  }
+
+}
+
+// ======================
+// REPLY
+// ======================
+
+window.replyPost =
+async function(
+  id,
+  replies
+){
+
+  let balas = prompt(
+    "Tulis balasan:"
+  )
+
+  if(balas){
+
+    replies.push(balas)
+
+    await supabase
+
+    .from('diskusi')
+
+    .update({
+      replies: replies
+    })
+
+    .eq('id', id)
+
+  }
+
+}
+
+// ======================
+// BUTTON EVENT
+// ======================
+
+document
+
+.getElementById(
+  "sendBtn"
+)
+
+.addEventListener(
+  "click",
+  sendMessage
+)
+
+// ======================
+// REALTIME
+// ======================
+
+supabase
+
+.channel('diskusi-channel')
+
+.on(
+  'postgres_changes',
+  {
+    event:'*',
+    schema:'public',
+    table:'diskusi'
+  },
+
+  payload => {
+
+    loadPosts()
+
+  }
+
+)
+
+.subscribe()
+
+// LOAD AWAL
+loadPosts()
+
+</script>
+
+</body>
+</html>

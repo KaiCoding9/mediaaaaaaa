@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+
+  <!-- Responsive untuk semua device -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Buku Digital PKN</title>
+
+  <!-- Font Google -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body{
+      min-height: 100vh;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      padding: 20px;
+
+      /* Background bertema PKN */
+      background:
+      linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+      url('https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?q=80&w=1400&auto=format&fit=crop');
+
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .container{
+      width: 100%;
+      max-width: 750px;
+
+      text-align: center;
+
+      padding: clamp(25px, 5vw, 50px);
+
+      background: rgba(255,255,255,0.12);
+
+      border: 1px solid rgba(255,255,255,0.2);
+
+      backdrop-filter: blur(12px);
+
+      border-radius: 25px;
+
+      box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+
+      color: white;
+
+      animation: fadeIn 1.2s ease;
+    }
+
+    /* FOTO BUKU */
+    .icon{
+      margin-bottom: 25px;
+    }
+
+    .icon img{
+      width: clamp(180px, 35vw, 320px);
+
+      max-width: 100%;
+      height: auto;
+
+      display: block;
+      margin: auto;
+
+      object-fit: contain;
+
+      /* Bayangan gambar */
+      filter: drop-shadow(0 8px 15px rgba(0,0,0,0.5));
+
+      transition: 0.4s;
+    }
+
+    .icon img:hover{
+      transform: scale(1.05) rotate(-2deg);
+    }
+
+    h1{
+      font-size: clamp(28px, 5vw, 48px);
+
+      font-weight: 700;
+
+      margin-bottom: 15px;
+
+      line-height: 1.3;
+
+      /* Warna tulisan elegan */
+      background: linear-gradient(to right, #ffffff, #ffcccc);
+
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+    }
+
+    p{
+      font-size: clamp(14px, 2vw, 18px);
+
+      line-height: 1.8;
+
+      color: #f5f5f5;
+
+      margin-bottom: 35px;
+    }
+
+    .btn{
+      display: inline-block;
+
+      padding: 14px 35px;
+
+      /* Warna tombol elegan */
+      background: linear-gradient(45deg, #6a11cb, #2575fc);
+
+      color: white;
+
+      text-decoration: none;
+
+      font-size: clamp(14px, 2vw, 18px);
+
+      font-weight: 600;
+
+      border-radius: 50px;
+
+      transition: 0.4s;
+
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    .btn:hover{
+      transform: translateY(-5px) scale(1.05);
+
+      background: linear-gradient(45deg, #7b2ff7, #4481eb);
+
+      box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to{
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* RESPONSIVE KHUSUS HP */
+    @media (max-width: 480px){
+
+      body{
+        padding: 15px;
+      }
+
+      .container{
+        border-radius: 20px;
+      }
+
+      p{
+        line-height: 1.7;
+      }
+
+      .btn{
+        width: 100%;
+        padding: 14px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- FOTO BUKU -->
+    <div class="icon">
+      <img src="buku.png" alt="Buku Terbuka">
+    </div>
+
+    <h1>Buku Digital Pelajaran PKN</h1>
+
+    <p>
+      Selamat datang di Buku Digital Pendidikan Kewarganegaraan.
+      Mari belajar tentang Pancasila, UUD 1945, hak dan kewajiban warga negara,
+      serta menumbuhkan rasa cinta tanah air demi Indonesia yang lebih maju.
+    </p>
+
+    <!-- Tombol menuju halaman berikutnya -->
+    <a href="halaman1.html" class="btn">
+      Mulai Belajar →
+    </a>
+
+  </div>
+
+</body>
+</html>
